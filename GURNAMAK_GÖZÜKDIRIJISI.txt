@@ -1,0 +1,133 @@
+================================================================================
+          «GÖRELDELI» SANLY DOLANDYRYŞ WE RESMI HASABAT ULGAMY
+               DOLY GURNAMAK WE IŞLETMEK BOÝUNÇA GÖZÜKDIRIJI
+================================================================================
+
+Bu gollanma «Göreldeli» ýokary okuw mekdebiniň zehinli talyplarynyň, uçurymlarynyň,
+halypa mugallymlarynyň we gazanylan döwlet hem-de halkara üstünlikleriniň sanly
+maglumatlar binýadyny doly gurnamak, işletmek we hyzmat etmek boýunça ädimme-ädim
+gözükdirijidir.
+
+--------------------------------------------------------------------------------
+1. ULGAMYŇ ESASY AÝRATYNLYKLARY WE TEHNOLOGIÝALARY
+--------------------------------------------------------------------------------
+* Drizzle ORM + SQLite3 Maglumatlar Binýady:
+  Ulgam Node.js gurşawynda «better-sqlite3» we «Drizzle ORM» (src/db/schema.ts,
+  src/db/index.ts, src/db/queries.ts) arkaly işleýär. Ähli maglumatlar hemişelik
+  «database.sqlite» faýlynda tranzaksiýaly görnüşde saklanýar.
+
+* Statiki Faýllaryň Saklanyşy:
+  Ulgama ýüklenilýän ähli suratlar, baş sahypanyň esasy suraty, diplomlar we
+  wideolar serwerdäki «./uploads/» bukjasynda saklanýar we olaryň reýestri
+  SQLite3-däki «static_files» tablisasynda ýöredilýär.
+
+* Resmi Döwlet PDF we CSV Eksporty (Times New Roman 14/16pt):
+  - Liderler sanawy, Şahslar katalogy we Admin panelindäki Ýyllyk hasabat
+    bölümlerinden Times New Roman 14/16pt şriftli resmi PDF hasabatlary çap etmek
+    ýa-da ýüklemek bolýar.
+  - Admin panelindäki «CSV Eksport (Excel)» düwmesi arkaly ähli talyplaryň,
+    uçurymlaryň we mugallymlaryň doly bazasyny UTF-8 BOM CSV görnüşinde
+    ýüklemek bolýar.
+
+* Serwer Goragly Admin Ygtyýarlandyryşy:
+  Admin paneline giriş we ähli üýtgediş (POST/PUT/DELETE), faýl ýükleýiş hem-de
+  baza ätiýaçlyk/dikeltiş API ýollary serwer tarapdan Bearer HMAC token we
+  scrypt parol heşirlemesi arkaly goralýar.
+
+* Tehnologik Esasy:
+  - Backend: Node.js, Express, Drizzle ORM, better-sqlite3, multer
+  - Frontend: React 19, TypeScript, Tailwind CSS, Recharts, Framer Motion, jsPDF, Lucide Icons
+  - Esasy Modullar: Ýokary netijeler & Ýyllyk ösüş diagrammasy, Göreldeli talyp/topar ýaryşlary,
+    Ylmy işgärler we barlaglar, Talyplaryň diplom hem ýyllyk işleri, Resmi PDF/CSV eksporty
+
+--------------------------------------------------------------------------------
+2. TEHNIKI TALAPLAR
+--------------------------------------------------------------------------------
+Taslamany işletmek üçin kompýuteriňizde ýa-da serweriňizde aşakdakylar bolmaly:
+1. Node.js: v18.0.0 ýa-da has täze (Maslahat berilýän: Node.js LTS v20 ýa-da v22)
+   Barlamak üçin terminalda: node -v
+2. npm: v9.0.0 ýa-da has täze
+   Barlamak üçin terminalda: npm -v
+3. Goşmaça daşarky maglumat binýadyny (MySQL, PostgreSQL) gurnamak GEREK DÄL,
+   sebäbi SQLite3 awtomatiki usulda «database.sqlite» faýlynda ýerine ýetirilýär.
+
+--------------------------------------------------------------------------------
+3. ÄDIMME-ÄDIM GURNAMAK WE IŞLETMEK
+--------------------------------------------------------------------------------
+
+ÄDIM 1: Taslama bukjany açyň
+--------------------------------------------------------------------------------
+  cd goreldeli-app
+
+ÄDIM 2: Gerekli kitaphanalary gurnamak (Dependencies)
+--------------------------------------------------------------------------------
+  npm install
+
+ÄDIM 3: Gurşaw sazlamalaryny (.env) taýýarlamak (Islege görä)
+--------------------------------------------------------------------------------
+«.env.example» faýlyndan nusga alyp «.env» faýlyny döredip bilersiňiz:
+  HOST="0.0.0.0"
+  VITE_HOST="0.0.0.0"
+  PORT="3000"
+  ADMIN_USERNAME="admin"
+  ADMIN_PASSWORD=""        # Önümçilik üçin gizlin parol belläň ýa-da boş goýup UI arkaly dörediň
+  SESSION_SECRET=""        # Önümçilik üçin uzyn tötänleýin açar setiri
+
+ÄDIM 4: Işläp düzüji (Development) rejiminde işletmek
+--------------------------------------------------------------------------------
+  npm run dev
+
+Netije:
+- Konsolda: «[Göreldeli Server] Drizzle ORM + SQLite running on http://0.0.0.0:3000» çykar.
+- Brauzerde http://localhost:3000 salgysyny açyň.
+- Ilkinji gezek işlände «database.sqlite» faýly we «uploads/» bukjasy dörediler.
+
+ÄDIM 5: Önümçilik (Production) üçin gurnamak we işletmek
+--------------------------------------------------------------------------------
+  npm run build
+  npm start
+
+Bu buýruklar:
+1. Frontend bölegini «dist/» bukjasynda ýygnaýar.
+2. Backend «server.ts» koduny «server.js» faýlyna öwürýär.
+3. «npm start» arkaly önümçilik serwerini 3000-nji portda (ýa-da PORT) işe girizýär.
+
+Eger serwerde hemişelik işlär ýaly etmek isleseňiz (PM2 bilen):
+  npm install -g pm2
+  pm2 start server.js --name "goreldeli"
+  pm2 save
+  pm2 startup
+
+--------------------------------------------------------------------------------
+4. BUKJALARYŇ WE FAÝLLARYŇ GURLUŞY
+--------------------------------------------------------------------------------
+goreldeli-app/
+├── database.sqlite             <-- Hakyky SQLite3 maglumat binýady faýly
+├── uploads/                    <-- Ýüklenen ähli suratlar we faýllar bukjasy
+├── server.ts                   <-- Express + Drizzle ORM REST API serweri
+├── package.json                <-- Taslamanyň sazlamalary we skriptleri
+├── vite.config.ts              <-- Vite konfigurasiýasy (HOST / VITE_HOST goldawy)
+├── .env.example                <-- Gurşaw üýtgeýjileriniň nusgasy
+├── GURNAMAK_GÖZÜKDIRIJISI.txt   <-- Şu gollanma faýly
+├── src/
+│   ├── db/
+│   │   ├── schema.ts           <-- Drizzle ORM SQLite tablisa shemalary
+│   │   ├── index.ts            <-- Drizzle + better-sqlite3 birikdirişi
+│   │   └── queries.ts          <-- Tipli ORM CRUD we tranzaksiýa amallary
+│   ├── lib/
+│   │   ├── sqlite.ts           <-- Backend REST API hyzmat gatlagy
+│   │   ├── pdfExport.ts        <-- Times New Roman 14/16pt Resmi PDF eksport
+│   │   ├── csvExport.ts        <-- UTF-8 BOM CSV eksport hyzmaty
+│   │   └── notifications.ts    <-- SQLite bildirişler REST API gatlagy
+│   └── components/             <-- React UI komponentleri
+└── dist/                       <-- npm run build edilenden soňky önüm
+
+--------------------------------------------------------------------------------
+5. ADMIN PANELI WE ILKINJI GIRIŞ
+--------------------------------------------------------------------------------
+1. Baş sahypanyň ýokarky sag burçundaky «Admin Giriş» düwmesine basyň.
+2. Eger «.env» faýlynda ADMIN_PASSWORD bellenmedik bolsa, ilkinji gezek gireniňizde
+   «Admin Hasabyny Döretmek» penjiresi çykar — şol ýerde öz ygtybarly parolyňyzy
+   (azyndan 6 nyşan) döredip ulgama girip bilersiňiz.
+3. Eger «.env» faýlynda ADMIN_PASSWORD bellenen bolsa, şol parol bilen giriň.
+================================================================================

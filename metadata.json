@@ -1,0 +1,6 @@
+{
+  "name": "Göreldeli — Ýeňiji Talyplar we Mugallymlar Binýady",
+  "description": "Göreldeli talyplaryň we ýolbaşçy mugallymlaryň bäsleşiklerde, olimpiadalarda we ylmy taslamalarda gazanan üstünlikleriniň, orunlarynyň sanawy we reýting ulgamy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,237 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(16, 185, 129, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.45);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Print-only helpers (hidden on screen, visible when printing) */
+.print-only {
+  display: none;
+}
+
+.print-only-table {
+  display: none;
+}
+
+/* ==========================================================================
+   PRINT MEDIA QUERY — Clean Physical Reports (Times New Roman 14pt / 16pt)
+   ========================================================================== */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 18mm 15mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-family: "Times New Roman", Times, serif !important;
+    font-size: 14pt !important;
+    line-height: 1.4 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Hide app chrome, navigation, interactive toolbars, buttons & controls */
+  header,
+  footer,
+  nav,
+  button,
+  select,
+  input,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Scoped printing targets */
+  body[data-print-target="leaderboard"] main > div > *:not(#reyting) {
+    display: none !important;
+  }
+
+  body[data-print-target="people"] main > div > *:not(#talyplar) {
+    display: none !important;
+  }
+
+  body[data-print-target="modal"] main {
+    display: none !important;
+  }
+
+  body[data-print-target="modal"] #archival-modal-wrapper {
+    position: static !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    max-height: none !important;
+  }
+
+  body[data-print-target="modal"] #archival-modal-shell {
+    max-width: 100% !important;
+    max-height: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* Toggle print-only vs screen-only blocks */
+  .print-only {
+    display: block !important;
+  }
+
+  .print-only-table {
+    display: table !important;
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-family: "Times New Roman", Times, serif !important;
+    font-size: 14pt !important;
+  }
+
+  .screen-only-when-printing {
+    display: none !important;
+  }
+
+  /* Ensure Leaderboard desktop table renders cleanly on print regardless of viewport width */
+  #reyting .hidden.md\:block {
+    display: block !important;
+  }
+
+  #reyting .block.md\:hidden {
+    display: none !important;
+  }
+
+  /* Report container & Times New Roman 14pt / 16pt typography */
+  #reyting,
+  #talyplar,
+  .print-report-section {
+    font-family: "Times New Roman", Times, serif !important;
+    font-size: 14pt !important;
+    color: #000000 !important;
+    background: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  #reyting *,
+  #talyplar *,
+  #archival-modal-document * {
+    font-family: "Times New Roman", Times, serif !important;
+    font-size: 14pt !important;
+    line-height: 1.35 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    color: #000000 !important;
+    border-color: #000000 !important;
+  }
+
+  #reyting h1,
+  #reyting h2,
+  #talyplar h1,
+  #talyplar h2,
+  #archival-modal-document h1,
+  #archival-modal-document h2,
+  #reyting .print-report-title,
+  #talyplar .print-report-title {
+    font-family: "Times New Roman", Times, serif !important;
+    font-size: 16pt !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    color: #000000 !important;
+  }
+
+  #reyting h3,
+  #talyplar h3,
+  #reyting .print-report-subtitle,
+  #talyplar .print-report-subtitle {
+    font-family: "Times New Roman", Times, serif !important;
+    font-size: 14pt !important;
+    font-weight: 700 !important;
+    color: #000000 !important;
+  }
+
+  #reyting table,
+  #talyplar table,
+  .print-report-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-family: "Times New Roman", Times, serif !important;
+    font-size: 14pt !important;
+    background: #ffffff !important;
+  }
+
+  #reyting th,
+  #reyting td,
+  #talyplar th,
+  #talyplar td,
+  .print-report-table th,
+  .print-report-table td {
+    border: 1px solid #000000 !important;
+    padding: 6px 8px !important;
+    font-family: "Times New Roman", Times, serif !important;
+    font-size: 14pt !important;
+    line-height: 1.35 !important;
+    color: #000000 !important;
+    background: #ffffff !important;
+  }
+
+  #reyting th,
+  #talyplar th,
+  .print-report-table th {
+    background-color: #f3f4f6 !important;
+    font-weight: 700 !important;
+  }
+
+  #reyting tr,
+  #talyplar tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Strip rounded card wrapper around printed table */
+  #reyting .rounded-xl,
+  #talyplar .rounded-xl {
+    border: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+  }
+}
